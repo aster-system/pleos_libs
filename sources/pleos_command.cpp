@@ -139,4 +139,15 @@ namespace pleos {
         // Unknown command
         return PLEOS_COMMAND_UNKNOWN_COMMAND;
     }
+    int execute_from_file(std::string file_input, std::string file_output) {
+        std::string file_content = scls::read_file(file_input);
+        std::vector<std::string> parameters = scls::cut_string(file_content, "-p", false, false);
+
+        std::string command = parameters.at(0);
+        command = scls::remove_space(command);
+        command = scls::format_string_break_line(command, "");
+
+        parameters.erase(parameters.begin());
+        return execute(command, file_output, parameters);
+    }
 }

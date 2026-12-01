@@ -124,6 +124,7 @@ namespace pleos {
 
         // Triangulate the form
         std::vector<std::shared_ptr<Point_2D>> current_triangulated_points = triangulated_points_external();
+        image.get()->update_editing();
 
         // Draw the inner form
         scls::Color inner_color = color_with_absolute_opacity(color());
@@ -138,7 +139,7 @@ namespace pleos {
                 current_point = current_triangulated_points[i + 2];
                 double third_x = graphic_x_to_pixel_x(current_point.get()->x());
                 double third_y = graphic_y_to_pixel_y_inversed(current_point.get()->y());
-                image.get()->fill_triangle(first_x, first_y, second_x, second_y, third_x, third_y, inner_color);
+                image.get()->set_editing_change_next_value(false);image.get()->fill_triangle(first_x, first_y, second_x, second_y, third_x, third_y, inner_color);
             } current_triangulated_points.clear();
         }
 
@@ -170,7 +171,7 @@ namespace pleos {
                 needed_move_y_minus = needed_move_y * (1.0 + needed_proportion);
             }
 
-            image.get()->draw_line(last_x + needed_move_x_minus, last_y + needed_move_y_minus, last_x + needed_move_x, last_y + needed_move_y, current_border_color, border_radius_pixel());
+            image.get()->set_editing_change_next_value(false);image.get()->draw_line(last_x + needed_move_x_minus, last_y + needed_move_y_minus, last_x + needed_move_x, last_y + needed_move_y, current_border_color, border_radius_pixel());
             last_point = current_point; last_x = needed_x; last_y = needed_y;
         }
     }

@@ -256,73 +256,6 @@ namespace pleos {
     }
 
     //******************
-	// Graphic Field
-	//******************
-
-    // Graphic constructor
-    Graphic::Graphic_Field::Graphic_Field(std::weak_ptr<Graphic> graphic_base):Graphic_Base_Object(graphic_base){}
-
-    // Draws the object on an image
-    scls::Point_2D new_position_from_field_2d_euler(double object_x, double object_y, scls::Formula_Base_Field* formula_x, scls::Formula_Base_Field* formula_y, double delta_time) {
-    	// Get the needed vector
-    	scls::Double object_x_d = object_x;scls::Double object_y_d = object_y;
-    	scls::Fraction current_value_x = formula_x->replace_unknowns_formula("x", &object_x_d).get()->replace_unknowns_formula("y", &object_y_d).get()->value_to_double();
-    	scls::Fraction current_value_y = formula_y->replace_unknowns_formula("x", &object_x_d).get()->replace_unknowns_formula("y", &object_y_d).get()->value_to_double();
-
-    	// Return it
-    	return scls::Point_2D(object_x + current_value_x.to_double() * delta_time, object_y + current_value_y.to_double() * delta_time);
-    }
-	void Graphic::Graphic_Field::draw_on_image(std::shared_ptr<scls::__Image_Base> image) {
-		// Handle the formulas
-		std::shared_ptr<scls::Formula_Base_Template<scls::Double>> final_formula_x;
-		std::shared_ptr<scls::Formula_Base_Template<scls::Double>> final_formula_y;
-		if(environment() != 0){final_formula_x = a_formula_x.get()->replace_unknowns(environment()->unknowns());}
-		else{final_formula_x = a_formula_x.get()->clone();}
-		if(environment() != 0){final_formula_y = a_formula_y.get()->replace_unknowns(environment()->unknowns());}
-		else{final_formula_y = a_formula_y.get()->clone();}
-
-		// Points
-		if(a_arrows_starts.size() == 0 && false) {
-			int points_size = std::ceil(std::max(image.get()->width(), image.get()->height()) * std::sqrt(2.0) * 2.0);
-			a_arrows_starts = scls::points_grid(points_size, points_size);
-			if(image.get()->width() > image.get()->height()) {
-                for(std::size_t i = 0;i<a_arrows_starts.size();i++){
-                    a_arrows_starts[i].set_x(a_arrows_starts.at(i).x() - (points_size - image.get()->width()) / 2.0);
-                    a_arrows_starts[i].set_y(a_arrows_starts.at(i).y() - (image.get()->width() - image.get()->height()) / 2.0);
-                }
-			}
-			else{
-                for(std::size_t i = 0;i<a_arrows_starts.size();i++){
-                    a_arrows_starts[i].set_x(a_arrows_starts.at(i).x() - (points_size - image.get()->height()) / 2.0);
-                    a_arrows_starts[i].set_y(a_arrows_starts.at(i).y() - (points_size - image.get()->width()) / 2.0);
-                }
-			}
-		}
-		else if(a_arrows_starts.size() == 0) {a_arrows_starts = scls::points_grid(image.get()->width(), image.get()->height());}
-
-		// Draw the field
-		scls::vector_field_2d(image, std::vector<scls::Formula_Base_Template<scls::Double>*>(1, final_formula_x.get()), std::vector<scls::Formula_Base_Template<scls::Double>*>(1, final_formula_y.get()), graphic_base(), a_arrows_starts);
-	}
-
-	// Function called to update the circle
-    int Graphic::Graphic_Field::update(double used_delta_time){
-        int n = Graphic_Base_Object::update(used_delta_time);
-
-        // Movement
-        bool use_movement = false;
-        if(use_movement) {
-            for(std::size_t i = 0;i<a_arrows_starts.size();i++) {
-                double current_x = graphic_base()->canonical_x_to_base_x(a_arrows_starts.at(i).x());
-                double current_y = graphic_base()->canonical_y_to_base_y(a_arrows_starts.at(i).y());
-                a_arrows_starts[i] = new_position_from_field_2d_euler(current_x, current_y, a_formula_x.get(), a_formula_y.get(), used_delta_time * 0.4);
-                a_arrows_starts[i] = scls::Point_2D(graphic_base()->base_x_to_canonical_x(a_arrows_starts.at(i).x()), graphic_base()->base_y_to_canonical_y(a_arrows_starts.at(i).y()));
-            }
-        }
-
-        return n;
-    }
-
-    //******************
     //
     // Graphic main members
     //
@@ -342,7 +275,8 @@ namespace pleos {
     // Adds a function to the graphic
     std::shared_ptr<Graphic::Graphic_Function> Graphic::add_function(std::shared_ptr<Function_Studied> function_studied) {std::shared_ptr<Graphic_Function> new_function = std::make_shared<Graphic_Function>(a_this_object, function_studied);new_function.get()->set_this_object(new_function);a_objects.push_back(new_function);a_graphic_base.get()->a_function_number++;return new_function;}
     // Adds a field to the graphic
-    std::shared_ptr<Graphic::Graphic_Field> Graphic::add_field(){std::shared_ptr<Graphic_Field> new_field = std::make_shared<Graphic_Field>(a_this_object);new_field.get()->set_this_object(new_field);a_objects.push_back(new_field);return new_field;};
+    std::shared_ptr<Graphic::Graphic_Field> Graphic::add_field(){std::shared_ptr<Graphic_Field> new_field = std::make_shared<Graphic_Field>(a_this_object);new_field.get()->set_this_object(new_field);a_objects.push_back(new_field);return new_field;}
+    std::shared_ptr<Graphic::Graphic_Scalar_Field> Graphic::add_scalar_field(){std::shared_ptr<Graphic_Scalar_Field> new_field = std::make_shared<Graphic_Scalar_Field>(a_this_object);new_field.get()->set_this_object(new_field);a_objects.push_back(new_field);return new_field;}
 
     //******************
     // Action handling
@@ -854,6 +788,7 @@ namespace pleos {
     // Returns a parameter by its name
     std::string Graphic::parameter(std::string parameter) {
         if(parameter == std::string_view("height")){return scls::Fraction::from_double(height()).to_std_string(0);}
+        else if(parameter == std::string_view("x")){return scls::Fraction::from_double(middle_x()).to_std_string(0);}
     }
 
     // Update the base
@@ -868,8 +803,8 @@ namespace pleos {
     //struct Needed_Pos {scls::__Formula pos;scls::__Formula previous_pos;bool previous_pos_used = false;};
     // Draw the bases of the image
     void Graphic::image_draw_base(std::shared_ptr<scls::__Image_Base> image) {
-        scls::draw_grid(image, a_graphic_base.get(), 5, 3, 0);
-        //scls::draw_grid(image, a_graphic_base.get(), 8, 8, 2);
+        //scls::draw_grid(image, a_graphic_base.get(), 5, 3, 0);
+        scls::draw_grid(image, a_graphic_base.get(), 8, 8, 2);
         return;
     }
 
@@ -987,6 +922,11 @@ namespace pleos {
                         double height_start = environment()->value_double(parameter_start);
                         double height_value = environment()->value_double(parameter_value);
                         set_height_with_same_ratio(height_start + (height_value - height_start) * proportion);
+                    }
+                    else if(parameter_name == std::string_view("x")){
+                        double x_start = environment()->value_double(parameter_start);
+                        double x_value = environment()->value_double(parameter_value);
+                        set_middle(scls::Point_2D(x_start + (x_value - x_start) * proportion, middle_y()));
                     }
                 }
             }
@@ -1810,6 +1750,22 @@ namespace pleos {
                 }
             }
         }
+        else if(current_balise_name == "scalar_field") {
+            // Create the function
+            std::shared_ptr<Graphic::Graphic_Scalar_Field> field = add_scalar_field();
+            std::shared_ptr<scls::Formula_Base_Template<scls::Double>> formula = std::make_shared<scls::Formula_Base_Template<scls::Double>>(scls::Double(0));
+
+            // Get the datas about a function of the graphic
+            scls::Color needed_color = scls::Color(255, 0, 0);
+            for(int j = 0;j<static_cast<int>(attributes.size());j++) {
+                if(attributes[j].name == "border_color" || attributes[j].name == "color") {needed_color = scls::Color::from_std_string(attributes[j].value);}
+                else if(attributes[j].name == std::string_view("expression") || attributes[j].name == std::string_view("formula")) {formula = scls::string_to_algebra_element<scls::Formula_Base_Template<scls::Double>>(attributes[j].value);}
+                else if(graphic_from_xml_balise_attribute_object(attributes[j], field, environment, text_style)){}
+            }
+
+            // Create the function
+            field.get()->set_formula(formula);
+        }
         else if(current_balise_name == "set") {
             // Get the datas about a text of the graphic
             scls::Text_Style current_style = text_style.new_child();
@@ -1908,8 +1864,8 @@ namespace pleos {
 			scls::Color needed_color = scls::Color(255, 0, 0);
 			for(int j = 0;j<static_cast<int>(attributes.size());j++) {
 				if(attributes[j].name == "border_color" || attributes[j].name == "color") {needed_color = scls::Color::from_std_string(attributes[j].value);}
-				else if(attributes[j].name == std::string_view("x") || attributes[j].name == std::string_view("formula_x")) {formula_x = scls::string_to_algebra_element<scls::Formula_Base_Template<scls::Double>>(attributes[j].value);}
-				else if(attributes[j].name == std::string_view("y") || attributes[j].name == std::string_view("formula_y")) {formula_y = scls::string_to_algebra_element<scls::Formula_Base_Template<scls::Double>>(attributes[j].value);}
+				else if(attributes[j].name == std::string_view("x") || attributes[j].name == std::string_view("expression_x") || attributes[j].name == std::string_view("formula_x")) {formula_x = scls::string_to_algebra_element<scls::Formula_Base_Template<scls::Double>>(attributes[j].value);}
+				else if(attributes[j].name == std::string_view("y") || attributes[j].name == std::string_view("expression_y") || attributes[j].name == std::string_view("formula_y")) {formula_y = scls::string_to_algebra_element<scls::Formula_Base_Template<scls::Double>>(attributes[j].value);}
 				else if(graphic_from_xml_balise_attribute_object(attributes[j], field, environment, text_style)){}
 			}
 

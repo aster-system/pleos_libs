@@ -62,13 +62,13 @@ namespace pleos {
             void delete_physic_object();
 
             // Datas about the object
-            inline int height_in_pixel() const {return (absolute_height() * pixel_by_case_y());};
-            inline int width_in_pixel() const {return (absolute_width() * pixel_by_case_x());};
+            int height_in_pixel() const {return (absolute_height() * pixel_by_case_y());};
+            int width_in_pixel() const {return (absolute_width() * pixel_by_case_x());};
 
             // Getters and setters
-            inline pleos::Text_Environment* environment() const {return graphic_base()->a_environment.get();};
-            inline Graphic* graphic() const {return a_graphic.lock().get();};
-            inline scls::_Window_Advanced_Struct* window_struct() const {return graphic()->window_struct();};
+            pleos::Text_Environment* environment() const {return graphic_base()->a_environment.get();};
+            Graphic* graphic() const {return a_graphic.lock().get();};
+            scls::_Window_Advanced_Struct* window_struct() const {return graphic()->window_struct();};
 
             //******************
             // Hierarchy functions
@@ -121,17 +121,17 @@ namespace pleos {
             std::string to_xml_text_texture_displaying();
 
             // Getters and setters
-            inline scls::__Image_Base* last_texture() const {return a_last_texture.get();};
-            inline void set_source(std::string new_source) {a_source = new_source;}
-            inline void set_texture(scls::Image new_texture){set_texture(new_texture.image_shared_ptr());};
-            inline void set_texture(std::shared_ptr<scls::__Image_Base> new_texture){a_texture=new_texture;a_source=std::string();update_texture();};
-            inline void set_texture(std::string path){if(path != std::string()){set_texture(std::make_shared<scls::__Image_Base>(path));}a_source=path;};
-            inline void set_texture_displaying(std::string new_texture_displaying){if(new_texture_displaying == std::string("fill")){set_texture_displaying(Texture_Displaying::TD_Fill);}else if(new_texture_displaying == std::string("from_height")){set_texture_displaying(Texture_Displaying::TD_From_Height);}else if(new_texture_displaying == std::string("from_width")){set_texture_displaying(Texture_Displaying::TD_From_Width);}else if(new_texture_displaying == std::string("pixel_size")){set_texture_displaying(Texture_Displaying::TD_Pixel_Size);}}
-            inline void set_texture_displaying(Texture_Displaying new_texture_displaying){a_texture_displaying = new_texture_displaying;}
-            inline std::string source() const {return a_source;}
-            inline scls::__Image_Base* texture() const {return a_texture.get();}
-            inline Texture_Displaying texture_displaying() const {return a_texture_displaying;};
-            inline std::shared_ptr<scls::__Image_Base> texture_shared_ptr() const {return a_texture;}
+            scls::__Image_Base* last_texture() const {return a_last_texture.get();};
+            void set_source(std::string new_source) {a_source = new_source;}
+            void set_texture(scls::Image new_texture){set_texture(new_texture.image_shared_ptr());};
+            void set_texture(std::shared_ptr<scls::__Image_Base> new_texture){a_texture=new_texture;a_source=std::string();update_texture();};
+            void set_texture(std::string path){if(path != std::string()){set_texture(std::make_shared<scls::__Image_Base>(path));}a_source=path;};
+            void set_texture_displaying(std::string new_texture_displaying){if(new_texture_displaying == std::string("fill")){set_texture_displaying(Texture_Displaying::TD_Fill);}else if(new_texture_displaying == std::string("from_height")){set_texture_displaying(Texture_Displaying::TD_From_Height);}else if(new_texture_displaying == std::string("from_width")){set_texture_displaying(Texture_Displaying::TD_From_Width);}else if(new_texture_displaying == std::string("pixel_size")){set_texture_displaying(Texture_Displaying::TD_Pixel_Size);}}
+            void set_texture_displaying(Texture_Displaying new_texture_displaying){a_texture_displaying = new_texture_displaying;}
+            std::string source() const {return a_source;}
+            scls::__Image_Base* texture() const {return a_texture.get();}
+            Texture_Displaying texture_displaying() const {return a_texture_displaying;};
+            std::shared_ptr<scls::__Image_Base> texture_shared_ptr() const {return a_texture;}
 
         private:
             //If the texture is drew on the image or not
@@ -161,7 +161,7 @@ namespace pleos {
             virtual std::string to_xml_text_object_name();
 
             // Getters and setters
-            inline Plane_Base* plane() {return &a_plane;};
+            Plane_Base* plane() {return &a_plane;};
         private:
             // Plane
             Plane_Base a_plane;
@@ -198,8 +198,8 @@ namespace pleos {
             std::string to_xml_text_loaded() const;
 
             // Getters and setters
-            inline void set_table(std::shared_ptr<scls::Table_Base> new_table){a_table = new_table;};
-            inline scls::Table_Base* table() const {return a_table.get();};
+            void set_table(std::shared_ptr<scls::Table_Base> new_table){a_table = new_table;};
+            scls::Table_Base* table() const {return a_table.get();};
 
             // TEMP
             void set_xml(std::string new_xml){a_xml = new_xml;};
@@ -233,7 +233,7 @@ namespace pleos {
             virtual ~Datas_Set() = default;
 
             // Adds a data to the datas set
-            inline void add_data(scls::Fraction new_data){a_datas.push_back(new_data);};
+            void add_data(scls::Fraction new_data){a_datas.push_back(new_data);};
 
             // Returns the datas set to an image
             std::shared_ptr<scls::__Image_Base> to_image();
@@ -241,15 +241,15 @@ namespace pleos {
             std::shared_ptr<scls::__Image_Base> to_image_point_cloud();
 
             // Getters and setters
-            inline std::vector<scls::Fraction>& datas(){return a_datas;};
-            inline Datas_Set_Display_Type display_type() const {return a_display_type;};
-            inline scls::Fraction fixed_max() const {return a_fixed_max;};
-            inline scls::Fraction fixed_min() const {return a_fixed_min;};
-            inline void set_display_type(Datas_Set_Display_Type new_display_type){a_display_type = new_display_type;};
-            inline void set_fixed_max(scls::Fraction new_fixed_max) {a_fixed_max = new_fixed_max;a_fixed_max_used = true;};
-            inline void set_fixed_min(scls::Fraction new_fixed_min) {a_fixed_min = new_fixed_min;a_fixed_min_used = true;};
-            inline void set_type(Datas_Set_Type new_type){a_type = new_type;};
-            inline Datas_Set_Type type() const {return a_type;};
+            std::vector<scls::Fraction>& datas(){return a_datas;};
+            Datas_Set_Display_Type display_type() const {return a_display_type;};
+            scls::Fraction fixed_max() const {return a_fixed_max;};
+            scls::Fraction fixed_min() const {return a_fixed_min;};
+            void set_display_type(Datas_Set_Display_Type new_display_type){a_display_type = new_display_type;};
+            void set_fixed_max(scls::Fraction new_fixed_max) {a_fixed_max = new_fixed_max;a_fixed_max_used = true;};
+            void set_fixed_min(scls::Fraction new_fixed_min) {a_fixed_min = new_fixed_min;a_fixed_min_used = true;};
+            void set_type(Datas_Set_Type new_type){a_type = new_type;};
+            Datas_Set_Type type() const {return a_type;};
         private:
             // Datas in the datas set
             std::vector<scls::Fraction> a_datas;
@@ -272,10 +272,10 @@ namespace pleos {
             virtual ~Graphic_Function() = default;
 
             // Add a curve area
-            inline void add_curve_area(scls::Fraction start, scls::Fraction end, int rectangle_number){Curve_Area to_add;to_add.area_start = start;to_add.area_end=end;to_add.rectangle_number=rectangle_number;a_curve_areas.push_back(to_add);};
+            void add_curve_area(scls::Fraction start, scls::Fraction end, int rectangle_number){Curve_Area to_add;to_add.area_start = start;to_add.area_end=end;to_add.rectangle_number=rectangle_number;a_curve_areas.push_back(to_add);};
 
             // Add a fill area
-            inline void add_fill_area(scls::Fraction start, scls::Fraction end){Fill_Area to_add;to_add.area_start = start;to_add.area_end=end;a_fill_areas.push_back(to_add);};
+            void add_fill_area(scls::Fraction start, scls::Fraction end){Fill_Area to_add;to_add.area_start = start;to_add.area_end=end;a_fill_areas.push_back(to_add);};
 
             // Draws the object on an image
             virtual void draw_on_image(std::shared_ptr<scls::__Image_Base>);
@@ -286,27 +286,27 @@ namespace pleos {
             virtual void set_parameter(std::string parameter_name, std::string parameter_value, std::string parameter_value_start, double proportion, std::vector<std::shared_ptr<scls::Object>>* buffer);
 
             // Getters and setters
-            inline scls::Color color() const {return a_function_studied.get()->color();};
-            inline scls::Fraction curve_area_end(int n){return a_curve_areas.at(n).area_end;};
-            inline int curve_areas_number(){return a_curve_areas.size();};
-            inline scls::Fraction curve_area_start(int n){return a_curve_areas.at(n).area_start;};
-            inline int curve_area_rectangle_number(int n){return a_curve_areas.at(n).rectangle_number;};
-            inline scls::Set_Number* definition_set(){return a_function_studied.get()->definition_set();};
-            inline scls::Fraction end(){return a_function_studied.get()->end();};
-            inline scls::Fraction fill_area_end(int n){return a_fill_areas.at(n).area_end;};
-            inline int fill_areas_number(){return a_fill_areas.size();};
-            inline scls::Fraction fill_area_start(int n){return a_fill_areas.at(n).area_start;};
-            inline scls::Formula_Base_Template<scls::Double>& formula(){return *a_function_studied.get()->formula();};
-            inline Function_Studied* function()const{return a_function_studied.get();};
-            inline int line_width() const {return a_function_studied.get()->line_width();};
-            inline double middle_x() const {return a_graphic_base.get()->x_middle_in_canonical_base();};
-            inline double middle_y() const {return a_graphic_base.get()->y_middle_in_canonical_base();};
-            inline std::string name() const {return a_function_studied.get()->name();};
-            inline double pixel_by_case_x() const {return a_graphic_base.get()->a_pixel_by_case_x;};
-            inline double pixel_by_case_y() const {return a_graphic_base.get()->a_pixel_by_case_y;};
-            inline void set_end(scls::Fraction f){a_function_studied.get()->set_end(f);};
-            inline void set_graphic_base(std::shared_ptr<Graphic_Base> base) {a_graphic_base=base;};
-            inline void set_line_width(int new_line_width){a_function_studied.get()->set_line_width(new_line_width);};
+            scls::Color color() const {return a_function_studied.get()->color();};
+            scls::Fraction curve_area_end(int n){return a_curve_areas.at(n).area_end;};
+            int curve_areas_number(){return a_curve_areas.size();};
+            scls::Fraction curve_area_start(int n){return a_curve_areas.at(n).area_start;};
+            int curve_area_rectangle_number(int n){return a_curve_areas.at(n).rectangle_number;};
+            scls::Set_Number* definition_set(){return a_function_studied.get()->definition_set();};
+            scls::Fraction end(){return a_function_studied.get()->end();};
+            scls::Fraction fill_area_end(int n){return a_fill_areas.at(n).area_end;};
+            int fill_areas_number(){return a_fill_areas.size();};
+            scls::Fraction fill_area_start(int n){return a_fill_areas.at(n).area_start;};
+            scls::Formula_Base_Template<scls::Double>& formula(){return *a_function_studied.get()->formula();};
+            Function_Studied* function()const{return a_function_studied.get();};
+            int line_width() const {return a_function_studied.get()->line_width();};
+            double middle_x() const {return a_graphic_base.get()->x_middle_in_canonical_base();};
+            double middle_y() const {return a_graphic_base.get()->y_middle_in_canonical_base();};
+            std::string name() const {return a_function_studied.get()->name();};
+            double pixel_by_case_x() const {return a_graphic_base.get()->a_pixel_by_case_x;};
+            double pixel_by_case_y() const {return a_graphic_base.get()->a_pixel_by_case_y;};
+            void set_end(scls::Fraction f){a_function_studied.get()->set_end(f);};
+            void set_graphic_base(std::shared_ptr<Graphic_Base> base) {a_graphic_base=base;};
+            void set_line_width(int new_line_width){a_function_studied.get()->set_line_width(new_line_width);};
 
         private:
             // Needed curves area
@@ -339,13 +339,13 @@ namespace pleos {
             virtual int update(double used_delta_time);
 
 			// Getters and setters
-			inline double middle_x() const {return a_graphic_base.get()->x_middle_in_canonical_base();};
-			inline double middle_y() const {return a_graphic_base.get()->y_middle_in_canonical_base();};
-			inline double pixel_by_case_x() const {return a_graphic_base.get()->a_pixel_by_case_x;};
-			inline double pixel_by_case_y() const {return a_graphic_base.get()->a_pixel_by_case_y;};
-			inline void set_formula_x(std::shared_ptr<scls::Formula_Base_Template<scls::Double>> new_formula_x){a_formula_x = new_formula_x;}
-			inline void set_formula_y(std::shared_ptr<scls::Formula_Base_Template<scls::Double>> new_formula_y){a_formula_y = new_formula_y;}
-			inline void set_graphic_base(std::shared_ptr<Graphic_Base> base) {a_graphic_base=base;};
+			double middle_x() const {return a_graphic_base.get()->x_middle_in_canonical_base();};
+			double middle_y() const {return a_graphic_base.get()->y_middle_in_canonical_base();};
+			double pixel_by_case_x() const {return a_graphic_base.get()->a_pixel_by_case_x;};
+			double pixel_by_case_y() const {return a_graphic_base.get()->a_pixel_by_case_y;};
+			void set_formula_x(std::shared_ptr<scls::Formula_Base_Template<scls::Double>> new_formula_x){a_formula_x = new_formula_x;}
+			void set_formula_y(std::shared_ptr<scls::Formula_Base_Template<scls::Double>> new_formula_y){a_formula_y = new_formula_y;}
+			void set_graphic_base(std::shared_ptr<Graphic_Base> base) {a_graphic_base=base;};
 
 		private:
 
@@ -353,12 +353,46 @@ namespace pleos {
 			std::shared_ptr<scls::Formula_Base_Template<scls::Double>> a_formula_x;
 			std::shared_ptr<scls::Formula_Base_Template<scls::Double>> a_formula_y;
 
+		    // Datas about the arrows
+		    scls::Color a_arrows_color = scls::Color(0, 0, 0);
+		    int a_arrows_width = 6;
+
 			// Points for the arrows
 			std::vector<scls::Point_2D> a_arrows_starts;
 
 			// Datas about the plane
 			std::shared_ptr<Graphic_Base> a_graphic_base;
 		};
+        class Graphic_Scalar_Field : public Graphic_Base_Object {
+            // Class representing a function for a scalar graphic
+        public:
+
+            // Graphic_Scalar_Field constructor
+            Graphic_Scalar_Field(std::weak_ptr<Graphic> graphic_base);
+            virtual ~Graphic_Scalar_Field() = default;
+
+            // Draws the object on an image
+            virtual void draw_on_image(std::shared_ptr<scls::__Image_Base>);
+
+            // Function called to update the circle
+            virtual int update(double used_delta_time);
+
+            // Getters and setters
+            double middle_x() const {return a_graphic_base.get()->x_middle_in_canonical_base();};
+            double middle_y() const {return a_graphic_base.get()->y_middle_in_canonical_base();};
+            double pixel_by_case_x() const {return a_graphic_base.get()->a_pixel_by_case_x;};
+            double pixel_by_case_y() const {return a_graphic_base.get()->a_pixel_by_case_y;};
+            void set_formula(const std::shared_ptr<scls::Formula_Base_Template<scls::Double>>& new_formula){a_formula = new_formula;}
+            void set_graphic_base(const std::shared_ptr<Graphic_Base>& base) {a_graphic_base=base;};
+
+        private:
+
+            // Formula for the field
+            std::shared_ptr<scls::Formula_Base_Template<scls::Double>> a_formula;
+
+            // Datas about the plane
+            std::shared_ptr<Graphic_Base> a_graphic_base;
+        };
 
         // Text in a graphic
         class Graphic_Text : public Graphic_Base_Object{
@@ -368,7 +402,7 @@ namespace pleos {
             virtual ~Graphic_Text() = default;
 
             // Moves an object to a position, from an another position
-            inline void move_from_to(scls::Point_2D pos_1, scls::Point_2D pos_2, double proportion){scls::Point_2D new_pos = pos_1 + (pos_2 - pos_1) * proportion;set_x(new_pos.x());set_y(new_pos.y());};
+            void move_from_to(scls::Point_2D pos_1, scls::Point_2D pos_2, double proportion){scls::Point_2D new_pos = pos_1 + (pos_2 - pos_1) * proportion;set_x(new_pos.x());set_y(new_pos.y());};
 
             // Draws the object on an image
             void draw_on_image(std::shared_ptr<scls::__Image_Base> image);
@@ -388,17 +422,17 @@ namespace pleos {
             std::string to_xml_text_object_name();
 
             // Getters and setters
-            inline scls::Alignment_Horizontal alignment_horizontal() const {return style().alignment_horizontal();};
-            inline scls::Color background_color() const {return style().background_color();};
-            inline scls::Color color() const {return style().color();};
-            inline std::string content() const {return a_content;};
-            inline scls::Fraction font_size_in_scale() const {return a_font_size_in_scale;};
-            inline void set_color(scls::Color new_color){a_style.set_color(new_color);};
-            inline void set_content(std::string needed_content){a_content = needed_content;};
-            inline void set_font_size_in_scale(scls::Fraction new_font_size_in_scale){a_font_size_in_scale = new_font_size_in_scale;};
-            inline void set_style(scls::Text_Style needed_style){a_style = needed_style;};
-            inline void set_text_image_generator(std::shared_ptr<scls::Text_Image_Generator> new_text_image_generator){a_text_image_generator = new_text_image_generator;};
-            inline scls::Text_Style style() const {return a_style;};
+            scls::Alignment_Horizontal alignment_horizontal() const {return style().alignment_horizontal();};
+            scls::Color background_color() const {return style().background_color();};
+            scls::Color color() const {return style().color();};
+            std::string content() const {return a_content;};
+            scls::Fraction font_size_in_scale() const {return a_font_size_in_scale;};
+            void set_color(scls::Color new_color){a_style.set_color(new_color);};
+            void set_content(std::string needed_content){a_content = needed_content;};
+            void set_font_size_in_scale(scls::Fraction new_font_size_in_scale){a_font_size_in_scale = new_font_size_in_scale;};
+            void set_style(scls::Text_Style needed_style){a_style = needed_style;};
+            void set_text_image_generator(std::shared_ptr<scls::Text_Image_Generator> new_text_image_generator){a_text_image_generator = new_text_image_generator;};
+            scls::Text_Style style() const {return a_style;};
         private:
             // Content of the text
             std::string a_content;
@@ -501,6 +535,7 @@ namespace pleos {
 
         // Adds a field / function to the graphic
         std::shared_ptr<Graphic_Field> add_field();
+        std::shared_ptr<Graphic_Scalar_Field> add_scalar_field();
         std::shared_ptr<Graphic_Function> add_function(std::shared_ptr<Function_Studied> function_studied);
         // Resets the object
         virtual void reset();
@@ -536,11 +571,11 @@ namespace pleos {
 
         // Handle datas set
         // Adds a datas set to the graphic
-        inline void add_datas_set(std::shared_ptr<Datas_Set> needed_datas_set){a_datas_sets.push_back(needed_datas_set);};
+        void add_datas_set(std::shared_ptr<Datas_Set> needed_datas_set){a_datas_sets.push_back(needed_datas_set);};
         // Draws a datas set on the graphic
         void draw_datas_set(Datas_Set* needed_datas_set, std::shared_ptr<scls::__Image_Base> to_return);
         // Creates and returns a datas set
-        inline std::shared_ptr<Datas_Set> new_datas_set(std::string name){std::shared_ptr<Datas_Set>to_return=std::make_shared<Datas_Set>(a_this_object, name);add_datas_set(to_return);return to_return;};
+        std::shared_ptr<Datas_Set> new_datas_set(std::string name){std::shared_ptr<Datas_Set>to_return=std::make_shared<Datas_Set>(a_this_object, name);add_datas_set(to_return);return to_return;};
 
         //******************
         // Forms
@@ -682,7 +717,7 @@ namespace pleos {
 
         // Handle vectors
         // Adds a vector to the graphic
-        inline std::shared_ptr<Point_2D> add_vector(Point_2D needed_vector){std::shared_ptr<Point_2D>new_vector=std::make_shared<Point_2D>(needed_vector);a_vectors.push_back(new_vector);return new_vector;};
+        std::shared_ptr<Point_2D> add_vector(Point_2D needed_vector){std::shared_ptr<Point_2D>new_vector=std::make_shared<Point_2D>(needed_vector);a_vectors.push_back(new_vector);return new_vector;};
         // Draws a vector on the graphic
         void draw_vector(Point_2D* needed_point, std::shared_ptr<scls::__Image_Base> to_return);
 
@@ -722,48 +757,48 @@ namespace pleos {
         void update_base();
 
         // Getters and setters
-        inline void add_time(scls::Fraction new_time) {graphic_base()->a_time += new_time;};
-        inline scls::Color background_color()const{return a_style.background_color();};
-        inline scls::__Image_Base* background_texture() const {return a_background_texture.get();};
-        inline std::shared_ptr<scls::__Image_Base> background_texture_shared_ptr() const {return a_background_texture;};
-        inline scls::_Balise_Style_Container* balises() {return a_balises.get();};
-        inline std::shared_ptr<scls::_Balise_Style_Container> balises_shared_ptr() {return a_balises;};
-        inline std::vector<std::shared_ptr<Circle>>& circles(){return a_circles;};
-        inline bool draw_background_texture() const {return a_draw_background_texture;};
-        inline bool draw_base() const {return a_draw_base;};
-        inline bool draw_sub_bases() const {return a_draw_sub_bases;};
-        inline bool eco_mode() const {return a_graphic_base.get()->a_eco_mode;};
-        inline pleos::Text_Environment* environment() const {return graphic_base()->a_environment.get();};
-        inline std::shared_ptr<pleos::Text_Environment> environment_shared_ptr() const {return graphic_base()->a_environment;};
-        inline std::vector<std::shared_ptr<Form_2D>>& forms_2d(){return a_forms_2d;};
-        inline Graphic_Base* graphic_base() const {return a_graphic_base.get();};
-        inline std::shared_ptr<Graphic_Base> graphic_base_shared_ptr() const {return a_graphic_base;};
-        inline double height() const {return a_graphic_base.get()->a_height;};
-        inline bool height_used() const {return a_graphic_base.get()->a_height_used;};
-        inline std::vector<std::shared_ptr<__Graphic_Object_Base>>& objects(){return a_objects;};
-        inline void pixel_by_case_x_add(double value) {set_pixel_by_case_x(a_graphic_base.get()->a_pixel_by_case_x + value);};
-        inline void pixel_by_case_y_add(double value) {a_graphic_base.get()->a_pixel_by_case_y += value;};
-        inline std::vector<std::shared_ptr<Point_2D>>& points(){return a_points;};
-        inline void set_background_color(scls::Color new_background_color){a_style.set_background_color(new_background_color);};
-        inline void set_draw_base(bool new_draw_base) {a_draw_base = new_draw_base;};
-        inline void set_draw_sub_bases(bool new_draw_sub_bases) {a_draw_sub_bases = new_draw_sub_bases;};
-        inline void set_eco_mode(bool new_eco_mode){a_graphic_base.get()->a_eco_mode = new_eco_mode;};
-        inline void set_environment(std::shared_ptr<pleos::Text_Environment> new_environment){graphic_base()->a_environment = new_environment;}
-        inline void set_style(scls::Text_Style new_style) {a_style = new_style;};
-        inline void set_time(scls::Fraction new_time) {graphic_base()->a_time = new_time;};
-        inline void set_title(std::string new_title){a_title = new_title;};
-        inline void set_y_offset(int new_y_offset){a_graphic_base.get()->a_y_offset = new_y_offset;};
-        inline scls::Text_Style style() const {return a_style;};
-        inline std::vector<std::shared_ptr<Graphic_Text>>& texts(){return a_texts;};
-        inline std::vector<std::shared_ptr<Graphic_Texture>>& textures(){return a_textures;};
-        inline scls::Fraction time() const {return graphic_base()->a_time;};
-        inline std::string title() const {return a_title;};
-        inline scls::Formula_Base_Template<scls::Double>::Unknowns_Container* unknowns() const {return environment()->unknowns();};
-        inline std::shared_ptr<scls::Formula_Base_Template<scls::Double>::Unknowns_Container> unknowns_shared_ptr() const {return environment()->unknowns_shared_ptr();};
-        inline std::vector<std::shared_ptr<Point_2D>>& vectors(){return a_vectors;};
-        inline double width() const {return a_graphic_base.get()->a_width;};
-        inline bool width_used() const {return a_graphic_base.get()->a_width_used;};
-        inline scls::_Window_Advanced_Struct* window_struct() const {return a_window_struct;};
+        void add_time(scls::Fraction new_time) {graphic_base()->a_time += new_time;};
+        scls::Color background_color()const{return a_style.background_color();};
+        scls::__Image_Base* background_texture() const {return a_background_texture.get();};
+        std::shared_ptr<scls::__Image_Base> background_texture_shared_ptr() const {return a_background_texture;};
+        scls::_Balise_Style_Container* balises() {return a_balises.get();};
+        std::shared_ptr<scls::_Balise_Style_Container> balises_shared_ptr() {return a_balises;};
+        std::vector<std::shared_ptr<Circle>>& circles(){return a_circles;};
+        bool draw_background_texture() const {return a_draw_background_texture;};
+        bool draw_base() const {return a_draw_base;};
+        bool draw_sub_bases() const {return a_draw_sub_bases;};
+        bool eco_mode() const {return a_graphic_base.get()->a_eco_mode;};
+        pleos::Text_Environment* environment() const {return graphic_base()->a_environment.get();};
+        std::shared_ptr<pleos::Text_Environment> environment_shared_ptr() const {return graphic_base()->a_environment;};
+        std::vector<std::shared_ptr<Form_2D>>& forms_2d(){return a_forms_2d;};
+        Graphic_Base* graphic_base() const {return a_graphic_base.get();};
+        std::shared_ptr<Graphic_Base> graphic_base_shared_ptr() const {return a_graphic_base;};
+        double height() const {return a_graphic_base.get()->a_height;};
+        bool height_used() const {return a_graphic_base.get()->a_height_used;};
+        std::vector<std::shared_ptr<__Graphic_Object_Base>>& objects(){return a_objects;};
+        void pixel_by_case_x_add(double value) {set_pixel_by_case_x(a_graphic_base.get()->a_pixel_by_case_x + value);};
+        void pixel_by_case_y_add(double value) {a_graphic_base.get()->a_pixel_by_case_y += value;};
+        std::vector<std::shared_ptr<Point_2D>>& points(){return a_points;};
+        void set_background_color(scls::Color new_background_color){a_style.set_background_color(new_background_color);};
+        void set_draw_base(bool new_draw_base) {a_draw_base = new_draw_base;};
+        void set_draw_sub_bases(bool new_draw_sub_bases) {a_draw_sub_bases = new_draw_sub_bases;};
+        void set_eco_mode(bool new_eco_mode){a_graphic_base.get()->a_eco_mode = new_eco_mode;};
+        void set_environment(std::shared_ptr<pleos::Text_Environment> new_environment){graphic_base()->a_environment = new_environment;}
+        void set_style(scls::Text_Style new_style) {a_style = new_style;};
+        void set_time(scls::Fraction new_time) {graphic_base()->a_time = new_time;};
+        void set_title(std::string new_title){a_title = new_title;};
+        void set_y_offset(int new_y_offset){a_graphic_base.get()->a_y_offset = new_y_offset;};
+        scls::Text_Style style() const {return a_style;};
+        std::vector<std::shared_ptr<Graphic_Text>>& texts(){return a_texts;};
+        std::vector<std::shared_ptr<Graphic_Texture>>& textures(){return a_textures;};
+        scls::Fraction time() const {return graphic_base()->a_time;};
+        std::string title() const {return a_title;};
+        scls::Formula_Base_Template<scls::Double>::Unknowns_Container* unknowns() const {return environment()->unknowns();};
+        std::shared_ptr<scls::Formula_Base_Template<scls::Double>::Unknowns_Container> unknowns_shared_ptr() const {return environment()->unknowns_shared_ptr();};
+        std::vector<std::shared_ptr<Point_2D>>& vectors(){return a_vectors;};
+        double width() const {return a_graphic_base.get()->a_width;};
+        bool width_used() const {return a_graphic_base.get()->a_width_used;};
+        scls::_Window_Advanced_Struct* window_struct() const {return a_window_struct;};
 
         //******************
         //
@@ -781,8 +816,8 @@ namespace pleos {
             Graphic_Physic(std::weak_ptr<__Graphic_Object_Base> attached_object):Graphic_Physic(attached_object, attached_object.lock().get()->attached_transform_shared_ptr()){};
 
             // Getters and setters
-            inline __Graphic_Object_Base* attached_object()const{return a_attached_object.lock().get();};
-            inline std::shared_ptr<__Graphic_Object_Base> attached_object_shared_ptr()const{return a_attached_object.lock();};
+            __Graphic_Object_Base* attached_object()const{return a_attached_object.lock().get();};
+            std::shared_ptr<__Graphic_Object_Base> attached_object_shared_ptr()const{return a_attached_object.lock();};
         private:
             // Attached object
             std::weak_ptr<__Graphic_Object_Base> a_attached_object;
@@ -812,9 +847,9 @@ namespace pleos {
         scls::Physic_Engine::Raycast_Result raycast(double x_start, double y_start, double x_direction, double y_direction, double distance);
 
         // Getters and setters
-        inline scls::Physic_Engine* physic_engine() {return &a_physic_engine;};
-        inline std::vector<std::vector<std::shared_ptr<scls::Physic_Case>>>& physic_map(){return a_physic_engine.physic_map();};
-        inline std::vector<std::shared_ptr<scls::Physic_Object>>& physic_objects(){return a_physic_engine.physic_objects();};
+        scls::Physic_Engine* physic_engine() {return &a_physic_engine;};
+        std::vector<std::vector<std::shared_ptr<scls::Physic_Case>>>& physic_map(){return a_physic_engine.physic_map();};
+        std::vector<std::shared_ptr<scls::Physic_Object>>& physic_objects(){return a_physic_engine.physic_objects();};
 
         //******************
         //
@@ -982,16 +1017,16 @@ namespace pleos {
             void scale(Graphic* graphic, int image_width, int image_height);
 
             // Sets the physic object
-            inline void set_physic_object(bool is_static){a_physic_object=std::make_shared<Graphic::Graphic_Physic>(this_object_shared_ptr());a_physic_object.get()->set_this_object(a_physic_object);a_physic_object.get()->set_static(is_static);a_physic_object.get()->set_use_gravity(!is_static);graphic()->add_physic_object(a_physic_object);};
+            void set_physic_object(bool is_static){a_physic_object=std::make_shared<Graphic::Graphic_Physic>(this_object_shared_ptr());a_physic_object.get()->set_this_object(a_physic_object);a_physic_object.get()->set_static(is_static);a_physic_object.get()->set_use_gravity(!is_static);graphic()->add_physic_object(a_physic_object);};
 
             // Getters and setters
-            inline Graphic_Object* graphic_object() const {return a_graphic_object;};
-            inline scls::GUI_Object* object() const {return a_object.get();};
-            inline std::shared_ptr<scls::GUI_Object> object_shared_ptr() const {return a_object;};
-            inline Graphic::Graphic_Physic* physic_object() const {return a_physic_object.get();};
-            inline void set_texture_scale_x(double new_texture_scale_x){a_texture_scale_x = new_texture_scale_x;};
-            inline void set_texture_scale_y(double new_texture_scale_y){a_texture_scale_y = new_texture_scale_y;};
-            inline scls::_Window_Advanced_Struct* window_struct()const{return &a_object.get()->window_struct();};
+            Graphic_Object* graphic_object() const {return a_graphic_object;};
+            scls::GUI_Object* object() const {return a_object.get();};
+            std::shared_ptr<scls::GUI_Object> object_shared_ptr() const {return a_object;};
+            Graphic::Graphic_Physic* physic_object() const {return a_physic_object.get();};
+            void set_texture_scale_x(double new_texture_scale_x){a_texture_scale_x = new_texture_scale_x;};
+            void set_texture_scale_y(double new_texture_scale_y){a_texture_scale_y = new_texture_scale_y;};
+            scls::_Window_Advanced_Struct* window_struct()const{return &a_object.get()->window_struct();};
 
             //******************
             // Hierarchy functions
@@ -1054,12 +1089,12 @@ namespace pleos {
         void create_background_texture(std::string path, int width, int height);
 
         // Adds a function to the graphic
-        inline void add_function(std::shared_ptr<Function_Studied> function_studied){a_datas.get()->add_function(function_studied);};
+        void add_function(std::shared_ptr<Function_Studied> function_studied){a_datas.get()->add_function(function_studied);};
         // Resets the object
-        inline void reset(){a_datas.get()->reset();};
+        void reset(){a_datas.get()->reset();};
         // Returns the image of the graphic
-        inline std::shared_ptr<scls::__Image_Base> to_image(){return a_datas.get()->to_image(width_in_pixel(), height_in_pixel());};
-        inline bool use_image() const {return (a_datas.get()->draw_base() && a_datas.get()->draw_sub_bases()) || (a_datas.get()->objects().size() > 0 || a_datas.get()->texts().size() > 0 || a_datas.get()->vectors().size() > 0);};
+        std::shared_ptr<scls::__Image_Base> to_image(){return a_datas.get()->to_image(width_in_pixel(), height_in_pixel());};
+        bool use_image() const {return (a_datas.get()->draw_base() && a_datas.get()->draw_sub_bases()) || (a_datas.get()->objects().size() > 0 || a_datas.get()->texts().size() > 0 || a_datas.get()->vectors().size() > 0);};
 
         // Handle circles
         // Creates a new circle in the graphic
@@ -1067,87 +1102,87 @@ namespace pleos {
         template <typename T> std::shared_ptr<T> new_circle(std::string circle_name, scls::Point_2D center, double radius){return a_datas.get()->new_circle<T>(circle_name, center, radius);};
         template <typename T> std::shared_ptr<T> new_circle(std::string circle_name){return a_datas.get()->new_circle<T>(circle_name);};
         // Removes circle from the graphic
-        inline std::shared_ptr<Circle> remove_circle(std::string circle_name){return a_datas.get()->remove_circle(circle_name);};
+        std::shared_ptr<Circle> remove_circle(std::string circle_name){return a_datas.get()->remove_circle(circle_name);};
 
         // Handle forms
         // Adds a forms to the graphic
-        inline void add_form(std::shared_ptr<Form_2D> needed_formd_2d){a_datas.get()->add_form(needed_formd_2d);};
+        void add_form(std::shared_ptr<Form_2D> needed_formd_2d){a_datas.get()->add_form(needed_formd_2d);};
 
         // Handle points
         // Adds a points to the graphic
-        inline void add_point(std::shared_ptr<Point_2D> needed_point){a_datas.get()->add_point(needed_point);};
+        void add_point(std::shared_ptr<Point_2D> needed_point){a_datas.get()->add_point(needed_point);};
         // Creates and returns a new point in the graphic
-        inline std::shared_ptr<Point_2D> new_point(std::string name, double x, double y){return a_datas.get()->new_point(name, x, y);};
-        inline std::shared_ptr<Point_2D> new_point(std::string name, scls::Point_2D needed_point){return a_datas.get()->new_point(name, needed_point.x(), needed_point.y());};
+        std::shared_ptr<Point_2D> new_point(std::string name, double x, double y){return a_datas.get()->new_point(name, x, y);};
+        std::shared_ptr<Point_2D> new_point(std::string name, scls::Point_2D needed_point){return a_datas.get()->new_point(name, needed_point.x(), needed_point.y());};
 
         // Handle vectors
         // Adds a vector to the graphic
-        inline void add_vector(Point_2D needed_vector){a_datas.get()->add_vector(needed_vector);};
-        inline void add_vector(scls::Fraction x, scls::Fraction y){a_datas.get()->add_vector(Point_2D(graphic_base_shared_ptr(), std::string(), x.to_double(), y.to_double()));};
+        void add_vector(Point_2D needed_vector){a_datas.get()->add_vector(needed_vector);};
+        void add_vector(scls::Fraction x, scls::Fraction y){a_datas.get()->add_vector(Point_2D(graphic_base_shared_ptr(), std::string(), x.to_double(), y.to_double()));};
         // Draws a vector on the graphic
-        inline void draw_vector(Point_2D* needed_point, std::shared_ptr<scls::__Image_Base> to_return){a_datas.get()->draw_vector(needed_point, to_return);};
+        void draw_vector(Point_2D* needed_point, std::shared_ptr<scls::__Image_Base> to_return){a_datas.get()->draw_vector(needed_point, to_return);};
 
         // Creates and returns a form
-        inline std::shared_ptr<Form_2D> new_form(std::string name){return a_datas.get()->new_form<Form_2D>(name);};
+        std::shared_ptr<Form_2D> new_form(std::string name){return a_datas.get()->new_form<Form_2D>(name);};
         // Creates and returns a rect / square (and its point)
-        inline std::shared_ptr<Form_2D> new_rect(std::string name, __Graphic_Object_Base* parent, double x, double y, double width, double height){return a_datas.get()->new_rect(name, parent, x, y, width, height);};
-        inline std::shared_ptr<Form_2D> new_rect(std::string name, double x, double y, double width, double height){return a_datas.get()->new_rect(name, x, y, width, height);};
+        std::shared_ptr<Form_2D> new_rect(std::string name, __Graphic_Object_Base* parent, double x, double y, double width, double height){return a_datas.get()->new_rect(name, parent, x, y, width, height);};
+        std::shared_ptr<Form_2D> new_rect(std::string name, double x, double y, double width, double height){return a_datas.get()->new_rect(name, x, y, width, height);};
 
         // Handle other object
         // Adds a new GUI Object
-        inline void add_other_object(std::shared_ptr<Graphic_GUI_Object> object){object.get()->set_this_object(object);a_gui_objects.push_back(object);};
+        void add_other_object(std::shared_ptr<Graphic_GUI_Object> object){object.get()->set_this_object(object);a_gui_objects.push_back(object);};
         // Creates a new GUI object
         template <typename T = Graphic_GUI_Object, typename G = scls::GUI_Object> std::shared_ptr<T> new_other_object(std::string other_name){std::shared_ptr<scls::GUI_Object>to_return=*new_object<G>(other_name);std::shared_ptr<T>object=std::make_shared<T>(this,to_return);add_other_object(object);return object;};
 
         // Annoying functions to draw the image
-        inline int graphic_x_to_pixel_x(double x, int needed_width){return a_datas.get()->graphic_x_to_pixel_x(x, needed_width);};
-        inline int graphic_x_to_pixel_x(scls::Fraction x, int needed_width){return a_datas.get()->graphic_x_to_pixel_x(x, needed_width);};
-        inline int graphic_x_to_pixel_x(double x, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->graphic_x_to_pixel_x(x, needed_image);};
-        inline int graphic_x_to_pixel_x(scls::Fraction x, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->graphic_x_to_pixel_x(x, needed_image);};
-        inline int graphic_y_to_pixel_y(double y, int needed_height){return a_datas.get()->graphic_y_to_pixel_y(y, needed_height);};
-        inline int graphic_y_to_pixel_y(scls::Fraction y, int needed_height){return a_datas.get()->graphic_y_to_pixel_y(y, needed_height);};
-        inline int graphic_y_to_pixel_y(double y, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->graphic_y_to_pixel_y(y, needed_image);};
-        inline int graphic_y_to_pixel_y(scls::Fraction y, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->graphic_y_to_pixel_y(y, needed_image);};
-        inline int graphic_y_to_pixel_y_inversed(double y, int needed_height){return a_datas.get()->graphic_y_to_pixel_y_inversed(y, needed_height);};
-        inline int graphic_y_to_pixel_y_inversed(scls::Fraction y, int needed_height){return a_datas.get()->graphic_y_to_pixel_y_inversed(y, needed_height);};
-        inline int graphic_y_to_pixel_y_inversed(double y, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->graphic_y_to_pixel_y_inversed(y, needed_image);};
-        inline int graphic_y_to_pixel_y_inversed(scls::Fraction y, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->graphic_y_to_pixel_y_inversed(y, needed_image);};
-        inline scls::Fraction pixel_x_to_graphic_x(int x, int needed_width){return a_datas.get()->pixel_x_to_graphic_x(x, needed_width);};
-        inline scls::Fraction pixel_x_to_graphic_x(int x, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->pixel_x_to_graphic_x(x, needed_image);};
-        inline scls::Fraction pixel_y_to_graphic_y(int y, int needed_height){return a_datas.get()->pixel_y_to_graphic_y(y, needed_height);};
-        inline scls::Fraction pixel_y_to_graphic_y(int y, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->pixel_y_to_graphic_y(y, needed_image);};
+        int graphic_x_to_pixel_x(double x, int needed_width){return a_datas.get()->graphic_x_to_pixel_x(x, needed_width);};
+        int graphic_x_to_pixel_x(scls::Fraction x, int needed_width){return a_datas.get()->graphic_x_to_pixel_x(x, needed_width);};
+        int graphic_x_to_pixel_x(double x, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->graphic_x_to_pixel_x(x, needed_image);};
+        int graphic_x_to_pixel_x(scls::Fraction x, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->graphic_x_to_pixel_x(x, needed_image);};
+        int graphic_y_to_pixel_y(double y, int needed_height){return a_datas.get()->graphic_y_to_pixel_y(y, needed_height);};
+        int graphic_y_to_pixel_y(scls::Fraction y, int needed_height){return a_datas.get()->graphic_y_to_pixel_y(y, needed_height);};
+        int graphic_y_to_pixel_y(double y, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->graphic_y_to_pixel_y(y, needed_image);};
+        int graphic_y_to_pixel_y(scls::Fraction y, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->graphic_y_to_pixel_y(y, needed_image);};
+        int graphic_y_to_pixel_y_inversed(double y, int needed_height){return a_datas.get()->graphic_y_to_pixel_y_inversed(y, needed_height);};
+        int graphic_y_to_pixel_y_inversed(scls::Fraction y, int needed_height){return a_datas.get()->graphic_y_to_pixel_y_inversed(y, needed_height);};
+        int graphic_y_to_pixel_y_inversed(double y, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->graphic_y_to_pixel_y_inversed(y, needed_image);};
+        int graphic_y_to_pixel_y_inversed(scls::Fraction y, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->graphic_y_to_pixel_y_inversed(y, needed_image);};
+        scls::Fraction pixel_x_to_graphic_x(int x, int needed_width){return a_datas.get()->pixel_x_to_graphic_x(x, needed_width);};
+        scls::Fraction pixel_x_to_graphic_x(int x, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->pixel_x_to_graphic_x(x, needed_image);};
+        scls::Fraction pixel_y_to_graphic_y(int y, int needed_height){return a_datas.get()->pixel_y_to_graphic_y(y, needed_height);};
+        scls::Fraction pixel_y_to_graphic_y(int y, std::shared_ptr<scls::__Image_Base>& needed_image){return a_datas.get()->pixel_y_to_graphic_y(y, needed_image);};
 
         // Create a new graphic
         template <typename T> void set_datas(){a_datas = T::new_graphic(&window_struct());};
 
         // Getters and setters
-        inline std::vector<std::shared_ptr<Circle>>& circles(){return a_datas.get()->circles();};
-        inline std::vector<std::shared_ptr<__Graphic_Object_Base>>& created_objects_at_click_this_frame(){return a_created_objects_at_click_this_frame;};
-        inline Form_2D* current_form_2d() const {return a_current_form_2d.get();};
-        inline bool draw_base() const {return a_datas.get()->draw_base();};
-        inline bool draw_sub_bases() const {return a_datas.get()->draw_sub_bases();};
-        inline pleos::Text_Environment* environment() const {return graphic()->environment();};
-        inline Graphic* graphic() const {return a_datas.get();};
-        inline std::shared_ptr<Graphic_Base> graphic_base_shared_ptr() {return graphic()->graphic_base_shared_ptr();};
-        inline std::shared_ptr<Graphic> graphic_shared_ptr() {return a_datas;};
-        inline std::vector<std::shared_ptr<Graphic_GUI_Object>>& gui_objects(){return a_gui_objects;};
-        inline scls::Fraction middle_x() const {return a_datas.get()->middle_x();};
-        inline void middle_x_add(double value) {a_datas.get()->middle_x_add(value);};
-        inline scls::Fraction middle_y() const {return a_datas.get()->middle_y();};
-        inline void middle_y_add(double value) {a_datas.get()->middle_y_add(value);};
-        inline std::vector<std::shared_ptr<__Graphic_Object_Base>>& objects(){return a_datas.get()->objects();};
-        inline int operation_at_click() const {return a_operation_at_click;};
-        inline double pixel_by_case_x() const {return a_datas.get()->pixel_by_case_x();};
-        inline void pixel_by_case_x_add(double value) const {a_datas.get()->pixel_by_case_x_add(value);};
-        inline double pixel_by_case_y() const {return a_datas.get()->pixel_by_case_y();};
-        inline void pixel_by_case_y_add(double value) const {a_datas.get()->pixel_by_case_y_add(value);};
-        inline std::vector<std::shared_ptr<Point_2D>>& points(){return a_datas.get()->points();};
-        inline void set_draw_base(bool new_draw_base) {a_datas.get()->set_draw_base(new_draw_base);};
-        inline void set_draw_sub_bases(bool new_draw_sub_bases) {a_datas.get()->set_draw_sub_bases(new_draw_sub_bases);};
-        inline void set_operation_at_click(int new_operation_at_click) {a_operation_at_click = new_operation_at_click;};
-        inline void set_update_physic_with_events(bool new_update_physic_with_events){a_update_physic_with_events = new_update_physic_with_events;};
-        inline bool update_physic_with_events() const {return a_update_physic_with_events;};
-        inline std::vector<std::shared_ptr<Point_2D>>& vectors(){return a_datas.get()->vectors();};
+        std::vector<std::shared_ptr<Circle>>& circles(){return a_datas.get()->circles();};
+        std::vector<std::shared_ptr<__Graphic_Object_Base>>& created_objects_at_click_this_frame(){return a_created_objects_at_click_this_frame;};
+        Form_2D* current_form_2d() const {return a_current_form_2d.get();};
+        bool draw_base() const {return a_datas.get()->draw_base();};
+        bool draw_sub_bases() const {return a_datas.get()->draw_sub_bases();};
+        pleos::Text_Environment* environment() const {return graphic()->environment();};
+        Graphic* graphic() const {return a_datas.get();};
+        std::shared_ptr<Graphic_Base> graphic_base_shared_ptr() {return graphic()->graphic_base_shared_ptr();};
+        std::shared_ptr<Graphic> graphic_shared_ptr() {return a_datas;};
+        std::vector<std::shared_ptr<Graphic_GUI_Object>>& gui_objects(){return a_gui_objects;};
+        scls::Fraction middle_x() const {return a_datas.get()->middle_x();};
+        void middle_x_add(double value) {a_datas.get()->middle_x_add(value);};
+        scls::Fraction middle_y() const {return a_datas.get()->middle_y();};
+        void middle_y_add(double value) {a_datas.get()->middle_y_add(value);};
+        std::vector<std::shared_ptr<__Graphic_Object_Base>>& objects(){return a_datas.get()->objects();};
+        int operation_at_click() const {return a_operation_at_click;};
+        double pixel_by_case_x() const {return a_datas.get()->pixel_by_case_x();};
+        void pixel_by_case_x_add(double value) const {a_datas.get()->pixel_by_case_x_add(value);};
+        double pixel_by_case_y() const {return a_datas.get()->pixel_by_case_y();};
+        void pixel_by_case_y_add(double value) const {a_datas.get()->pixel_by_case_y_add(value);};
+        std::vector<std::shared_ptr<Point_2D>>& points(){return a_datas.get()->points();};
+        void set_draw_base(bool new_draw_base) {a_datas.get()->set_draw_base(new_draw_base);};
+        void set_draw_sub_bases(bool new_draw_sub_bases) {a_datas.get()->set_draw_sub_bases(new_draw_sub_bases);};
+        void set_operation_at_click(int new_operation_at_click) {a_operation_at_click = new_operation_at_click;};
+        void set_update_physic_with_events(bool new_update_physic_with_events){a_update_physic_with_events = new_update_physic_with_events;};
+        bool update_physic_with_events() const {return a_update_physic_with_events;};
+        std::vector<std::shared_ptr<Point_2D>>& vectors(){return a_datas.get()->vectors();};
 
         //******************
         //
@@ -1158,16 +1193,16 @@ namespace pleos {
         // Handles the removing of a physic object
         void delete_physic_object(Graphic::Graphic_Physic* to_delete);
         // Loads 100 X 100 physic map
-        inline void load_physic_map(int middle_loading_x, int middle_loading_y){a_datas.get()->load_physic_map(middle_loading_x, middle_loading_y);};
+        void load_physic_map(int middle_loading_x, int middle_loading_y){a_datas.get()->load_physic_map(middle_loading_x, middle_loading_y);};
         // Returns a physic case by its coordinates
-        inline scls::Physic_Case* physic_case(int x, int y){return a_datas.get()->physic_case(x, y);};
+        scls::Physic_Case* physic_case(int x, int y){return a_datas.get()->physic_case(x, y);};
         // Returns a converted physic object
         Graphic::Graphic_Physic* physic_object(int position){return a_datas.get()->physic_object(position);};
         // Updates the physic
         int update_physic(double multiplier);
 
         // Getters and setters
-        inline std::vector<std::shared_ptr<scls::Physic_Object>>& physic_objects(){return a_datas.get()->physic_objects();};
+        std::vector<std::shared_ptr<scls::Physic_Object>>& physic_objects(){return a_datas.get()->physic_objects();};
 
     private:
 
@@ -1209,8 +1244,8 @@ namespace pleos {
         Graphic::Graphic_Text* element(int position) const {return a_elements.at(position % a_elements.size()).get();};
 
         // Getters and setters
-        inline int cardinal() const {return a_elements.size();};
-        inline std::vector<std::shared_ptr<Graphic::Graphic_Text>>& elements() {return a_elements;};
+        int cardinal() const {return a_elements.size();};
+        std::vector<std::shared_ptr<Graphic::Graphic_Text>>& elements() {return a_elements;};
     private:
         // Elements of the set
         std::vector<std::shared_ptr<Graphic::Graphic_Text>> a_elements;
